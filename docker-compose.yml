@@ -1,0 +1,83 @@
+# Stack local: Postgres + Redis + api (Go).
+#
+# Postgres e Redis não expõem portas no host por defeito.
+# Para dev local com psql/redis-cli:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+
+name: investgraph-backend
+
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-investgraph}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-investgraph}
+      POSTGRES_DB: ${POSTGRES_DB:-investgraph}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    environment:
+      HTTP_ADDR: ${HTTP_ADDR:-:8080}
+      DATABASE_URL: ${DATABASE_URL:-postgres://${POSTGRES_USER:-investgraph}:${POSTGRES_PASSWORD:-investgraph}@postgres:5432/${POSTGRES_DB:-investgraph}?sslmode=disable}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      REDIS_QUEUE_KEY: ${REDIS_QUEUE_KEY:-investgraph:jobs}
+      INTERNAL_JOB_TOKEN: ${INTERNAL_JOB_TOKEN:-dev-internal-token}
+      MIGRATIONS_DIR: ${MIGRATIONS_DIR:-/migrations}
+      SKIP_SQL_MIGRATIONS: ${SKIP_SQL_MIGRATIONS:-0}
+      RECOMMENDATION_DEFAULT_K: ${RECOMMENDATION_DEFAULT_K:-4}
+      RECOMMENDATION_DEFAULT_LIMIT: ${RECOMMENDATION_DEFAULT_LIMIT:-5}
+      SIMILARITY_MIN_THRESHOLD: ${SIMILARITY_MIN_THRESHOLD:-0}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      CORS_ALLOW_CREDENTIALS: ${CORS_ALLOW_CREDENTIALS:-1}
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-0}
+      METRICS_ENABLED: ${METRICS_ENABLED:-0}
+    networks:
+      - internal
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
