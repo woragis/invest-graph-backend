@@ -75,6 +75,14 @@ const (
 	MsgUserPatchV1HandlerBodyInvalid      = "Invalid request body."
 )
 
+// Recommendation
+const (
+	CodeRecommendationGetV1ServiceUserNotFound = "RECOMMENDATION_GET_V1_SERVICE_USER_NOT_FOUND"
+	MsgRecommendationGetV1ServiceUserNotFound  = "User not found."
+	CodeRecommendationGetV1ServiceLoadFailed   = "RECOMMENDATION_GET_V1_SERVICE_LOAD_FAILED"
+	MsgRecommendationGetV1ServiceLoadFailed    = "Failed to compute recommendations."
+)
+
 // Holding
 const (
 	CodeHoldingGetV1ServiceUserNotFound = "HOLDING_GET_V1_SERVICE_USER_NOT_FOUND"

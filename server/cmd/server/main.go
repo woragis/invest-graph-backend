@@ -14,6 +14,7 @@ import (
 	assetsvc "github.com/unipe/invest-graph/backend/server/internal/asset/service"
 	holdingrepo "github.com/unipe/invest-graph/backend/server/internal/holding/repository"
 	holdingsvc "github.com/unipe/invest-graph/backend/server/internal/holding/service"
+	recsvc "github.com/unipe/invest-graph/backend/server/internal/recommendation/service"
 	userrepo "github.com/unipe/invest-graph/backend/server/internal/user/repository"
 	usersvc "github.com/unipe/invest-graph/backend/server/internal/user/service"
 	"github.com/unipe/invest-graph/backend/server/internal/httpserver"
@@ -82,6 +83,7 @@ func main() {
 	assetService := assetsvc.New(assetRepository)
 	holdingService := holdingsvc.New(holdingRepository, userRepository, assetRepository)
 	userService := usersvc.New(userRepository, holdingRepository)
+	recommendationService := recsvc.New(userRepository, holdingRepository, assetRepository)
 
 	app := &httpserver.App{
 		DB:                db,
@@ -90,6 +92,7 @@ func main() {
 		Assets:            assetService,
 		Users:             userService,
 		Holdings:          holdingService,
+		Recommendations:   recommendationService,
 	}
 
 	handler := httpserver.NewHandler(app)

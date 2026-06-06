@@ -26,4 +26,8 @@ func Mount(mux *http.ServeMux, app *App) {
 		mux.HandleFunc("GET /v1/users/{id}/holdings", hh.getByUserID)
 		mux.HandleFunc("PUT /v1/users/{id}/holdings", hh.replaceByUserID)
 	}
+	if app != nil && app.Recommendations != nil {
+		rh := newRecommendationHandler(app.Recommendations)
+		mux.HandleFunc("GET /v1/users/{id}/recommendations", rh.getByUserID)
+	}
 }
