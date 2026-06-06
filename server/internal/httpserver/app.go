@@ -2,8 +2,10 @@ package httpserver
 
 import (
 	assetsvc "github.com/unipe/invest-graph/backend/server/internal/asset/service"
+	graphsvc "github.com/unipe/invest-graph/backend/server/internal/graph/service"
 	holdingsvc "github.com/unipe/invest-graph/backend/server/internal/holding/service"
 	recsvc "github.com/unipe/invest-graph/backend/server/internal/recommendation/service"
+	simsvc "github.com/unipe/invest-graph/backend/server/internal/similarity/service"
 	usersvc "github.com/unipe/invest-graph/backend/server/internal/user/service"
 	redisc "github.com/redis/go-redis/v9"
 	"gorm.io/gorm"
@@ -19,4 +21,6 @@ type App struct {
 	Users           *usersvc.Service
 	Holdings        *holdingsvc.Service
 	Recommendations *recsvc.Service
+	Similarity      *simsvc.Service
+	Graph           *graphsvc.Service
 }

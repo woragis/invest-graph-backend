@@ -75,6 +75,22 @@ const (
 	MsgUserPatchV1HandlerBodyInvalid      = "Invalid request body."
 )
 
+// Similarity
+const (
+	CodeSimilarityGetV1ServiceUserNotFound = "SIMILARITY_GET_V1_SERVICE_USER_NOT_FOUND"
+	MsgSimilarityGetV1ServiceUserNotFound  = "User not found."
+	CodeSimilarityGetV1ServiceLoadFailed   = "SIMILARITY_GET_V1_SERVICE_LOAD_FAILED"
+	MsgSimilarityGetV1ServiceLoadFailed    = "Failed to compute similarity."
+)
+
+// Graph
+const (
+	CodeGraphGetV1ServiceLoadFailed    = "GRAPH_GET_V1_SERVICE_LOAD_FAILED"
+	MsgGraphGetV1ServiceLoadFailed     = "Failed to build graph."
+	CodeGraphGetV1HandlerUserIDInvalid = "GRAPH_GET_V1_HANDLER_USER_ID_INVALID"
+	MsgGraphGetV1HandlerUserIDInvalid  = "Invalid selectedUserId."
+)
+
 // Recommendation
 const (
 	CodeRecommendationGetV1ServiceUserNotFound = "RECOMMENDATION_GET_V1_SERVICE_USER_NOT_FOUND"

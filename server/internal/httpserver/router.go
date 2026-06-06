@@ -30,4 +30,12 @@ func Mount(mux *http.ServeMux, app *App) {
 		rh := newRecommendationHandler(app.Recommendations)
 		mux.HandleFunc("GET /v1/users/{id}/recommendations", rh.getByUserID)
 	}
+	if app != nil && app.Similarity != nil {
+		sh := newSimilarityHandler(app.Similarity)
+		mux.HandleFunc("GET /v1/users/{id}/similarity", sh.getByUserID)
+	}
+	if app != nil && app.Graph != nil {
+		gh := newGraphHandler(app.Graph)
+		mux.HandleFunc("GET /v1/graph", gh.get)
+	}
 }
