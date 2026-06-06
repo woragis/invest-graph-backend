@@ -1,5 +1,7 @@
 -- Invest Graph: users, assets, holdings (grafo bipartido)
 
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
 CREATE TABLE IF NOT EXISTS users (
     id            UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     display_name  TEXT NOT NULL,

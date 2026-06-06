@@ -2,9 +2,9 @@ package httpserver
 
 import "net/http"
 
-// NewHandler mounts routes on a ServeMux (S1 skeleton — middleware added in S12).
-func NewHandler() http.Handler {
+// NewHandler mounts routes on a ServeMux.
+func NewHandler(app *App) http.Handler {
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /health", handleHealth)
+	Mount(mux, app)
 	return mux
 }
