@@ -10,6 +10,8 @@ import (
 	"syscall"
 	"time"
 
+	assetrepo "github.com/unipe/invest-graph/backend/server/internal/asset/repository"
+	assetsvc "github.com/unipe/invest-graph/backend/server/internal/asset/service"
 	"github.com/unipe/invest-graph/backend/server/internal/httpserver"
 	"github.com/unipe/invest-graph/backend/server/internal/migrate"
 	"github.com/unipe/invest-graph/backend/server/internal/models"
@@ -69,10 +71,14 @@ func main() {
 		defer func() { _ = rdb.Close() }()
 	}
 
+	assetRepository := assetrepo.New(db)
+	assetService := assetsvc.New(assetRepository)
+
 	app := &httpserver.App{
 		DB:                db,
 		Redis:             rdb,
 		InternalJobSecret: os.Getenv("INTERNAL_JOB_TOKEN"),
+		Assets:            assetService,
 	}
 
 	handler := httpserver.NewHandler(app)

@@ -1,6 +1,7 @@
 package httpserver
 
 import (
+	assetsvc "github.com/unipe/invest-graph/backend/server/internal/asset/service"
 	redisc "github.com/redis/go-redis/v9"
 	"gorm.io/gorm"
 )
@@ -10,4 +11,6 @@ type App struct {
 	DB                *gorm.DB
 	Redis             *redisc.Client
 	InternalJobSecret string
+
+	Assets *assetsvc.Service
 }
