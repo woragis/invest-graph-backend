@@ -12,6 +12,10 @@ import (
 
 	assetrepo "github.com/unipe/invest-graph/backend/server/internal/asset/repository"
 	assetsvc "github.com/unipe/invest-graph/backend/server/internal/asset/service"
+	holdingrepo "github.com/unipe/invest-graph/backend/server/internal/holding/repository"
+	holdingsvc "github.com/unipe/invest-graph/backend/server/internal/holding/service"
+	userrepo "github.com/unipe/invest-graph/backend/server/internal/user/repository"
+	usersvc "github.com/unipe/invest-graph/backend/server/internal/user/service"
 	"github.com/unipe/invest-graph/backend/server/internal/httpserver"
 	"github.com/unipe/invest-graph/backend/server/internal/migrate"
 	"github.com/unipe/invest-graph/backend/server/internal/models"
@@ -72,13 +76,20 @@ func main() {
 	}
 
 	assetRepository := assetrepo.New(db)
+	userRepository := userrepo.New(db)
+	holdingRepository := holdingrepo.New(db)
+
 	assetService := assetsvc.New(assetRepository)
+	holdingService := holdingsvc.New(holdingRepository, userRepository, assetRepository)
+	userService := usersvc.New(userRepository, holdingRepository)
 
 	app := &httpserver.App{
 		DB:                db,
 		Redis:             rdb,
 		InternalJobSecret: os.Getenv("INTERNAL_JOB_TOKEN"),
 		Assets:            assetService,
+		Users:             userService,
+		Holdings:          holdingService,
 	}
 
 	handler := httpserver.NewHandler(app)

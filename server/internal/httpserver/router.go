@@ -14,4 +14,16 @@ func Mount(mux *http.ServeMux, app *App) {
 		mux.HandleFunc("GET /v1/assets/{ticker}", ah.getByTicker)
 		mux.HandleFunc("POST /v1/assets", ah.create)
 	}
+	if app != nil && app.Users != nil {
+		uh := newUserHandler(app.Users)
+		mux.HandleFunc("GET /v1/users", uh.list)
+		mux.HandleFunc("GET /v1/users/{id}", uh.getByID)
+		mux.HandleFunc("POST /v1/users", uh.create)
+		mux.HandleFunc("PATCH /v1/users/{id}", uh.patchByID)
+	}
+	if app != nil && app.Holdings != nil {
+		hh := newHoldingHandler(app.Holdings)
+		mux.HandleFunc("GET /v1/users/{id}/holdings", hh.getByUserID)
+		mux.HandleFunc("PUT /v1/users/{id}/holdings", hh.replaceByUserID)
+	}
 }

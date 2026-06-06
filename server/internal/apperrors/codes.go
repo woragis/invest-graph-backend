@@ -33,6 +33,67 @@ const (
 	MsgAssetPostV1HandlerBodyInvalid  = "Invalid request body."
 )
 
+// User
+const (
+	CodeHandlerPathIDInvalid = "HANDLER_V1_PATH_ID_INVALID"
+	MsgHandlerPathIDInvalid  = "Invalid resource id."
+
+	CodeUserGetV1ServiceNotFound       = "USER_GET_V1_SERVICE_NOT_FOUND"
+	MsgUserGetV1ServiceNotFound        = "User not found."
+	CodeUserGetV1ServiceLoadFailed     = "USER_GET_V1_SERVICE_LOAD_FAILED"
+	MsgUserGetV1ServiceLoadFailed      = "Failed to load user."
+	CodeUserGetV1ServiceHoldingsFailed = "USER_GET_V1_SERVICE_HOLDINGS_FAILED"
+	MsgUserGetV1ServiceHoldingsFailed  = "Failed to load user holdings."
+
+	CodeUserListV1ServiceProfileInvalid = "USER_LIST_V1_SERVICE_PROFILE_INVALID"
+	MsgUserListV1ServiceProfileInvalid  = "Invalid profile filter."
+	CodeUserListV1ServiceLoadFailed     = "USER_LIST_V1_SERVICE_LOAD_FAILED"
+	MsgUserListV1ServiceLoadFailed      = "Failed to list users."
+	CodeUserListV1ServiceHoldingsFailed = "USER_LIST_V1_SERVICE_HOLDINGS_FAILED"
+	MsgUserListV1ServiceHoldingsFailed  = "Failed to count holdings."
+
+	CodeUserPostV1ServiceNameEmpty    = "USER_POST_V1_SERVICE_NAME_EMPTY"
+	MsgUserPostV1ServiceNameEmpty     = "Display name is required."
+	CodeUserPostV1ServiceProfileInvalid = "USER_POST_V1_SERVICE_PROFILE_INVALID"
+	MsgUserPostV1ServiceProfileInvalid  = "Invalid profile."
+	CodeUserPostV1ServiceCreateFailed = "USER_POST_V1_SERVICE_CREATE_FAILED"
+	MsgUserPostV1ServiceCreateFailed  = "Failed to create user."
+	CodeUserPostV1HandlerBodyInvalid  = "USER_POST_V1_HANDLER_BODY_INVALID"
+	MsgUserPostV1HandlerBodyInvalid   = "Invalid request body."
+
+	CodeUserPatchV1ServiceNotFound        = "USER_PATCH_V1_SERVICE_NOT_FOUND"
+	MsgUserPatchV1ServiceNotFound         = "User not found."
+	CodeUserPatchV1ServiceNameEmpty       = "USER_PATCH_V1_SERVICE_NAME_EMPTY"
+	MsgUserPatchV1ServiceNameEmpty        = "Display name cannot be empty."
+	CodeUserPatchV1ServiceProfileInvalid  = "USER_PATCH_V1_SERVICE_PROFILE_INVALID"
+	MsgUserPatchV1ServiceProfileInvalid   = "Invalid profile."
+	CodeUserPatchV1ServiceUpdateFailed    = "USER_PATCH_V1_SERVICE_UPDATE_FAILED"
+	MsgUserPatchV1ServiceUpdateFailed     = "Failed to update user."
+	CodeUserPatchV1ServiceLoadFailed      = "USER_PATCH_V1_SERVICE_LOAD_FAILED"
+	MsgUserPatchV1ServiceLoadFailed       = "Failed to load user."
+	CodeUserPatchV1HandlerBodyInvalid     = "USER_PATCH_V1_HANDLER_BODY_INVALID"
+	MsgUserPatchV1HandlerBodyInvalid      = "Invalid request body."
+)
+
+// Holding
+const (
+	CodeHoldingGetV1ServiceUserNotFound = "HOLDING_GET_V1_SERVICE_USER_NOT_FOUND"
+	MsgHoldingGetV1ServiceUserNotFound  = "User not found."
+	CodeHoldingGetV1ServiceLoadFailed   = "HOLDING_GET_V1_SERVICE_LOAD_FAILED"
+	MsgHoldingGetV1ServiceLoadFailed    = "Failed to load holdings."
+
+	CodeHoldingPutV1ServiceUserNotFound  = "HOLDING_PUT_V1_SERVICE_USER_NOT_FOUND"
+	MsgHoldingPutV1ServiceUserNotFound   = "User not found."
+	CodeHoldingPutV1ServiceAssetNotFound = "HOLDING_PUT_V1_SERVICE_ASSET_NOT_FOUND"
+	MsgHoldingPutV1ServiceAssetNotFound  = "Asset not found."
+	CodeHoldingPutV1ServiceLoadFailed    = "HOLDING_PUT_V1_SERVICE_LOAD_FAILED"
+	MsgHoldingPutV1ServiceLoadFailed     = "Failed to load holdings."
+	CodeHoldingPutV1ServiceReplaceFailed = "HOLDING_PUT_V1_SERVICE_REPLACE_FAILED"
+	MsgHoldingPutV1ServiceReplaceFailed  = "Failed to replace holdings."
+	CodeHoldingPutV1HandlerBodyInvalid   = "HOLDING_PUT_V1_HANDLER_BODY_INVALID"
+	MsgHoldingPutV1HandlerBodyInvalid    = "Invalid request body."
+)
+
 // Ready
 const (
 	CodeReadyGetHandlerSqlGetterFailed    = "READY_GET_V1_HANDLER_SQL_GETTER_FAILED"
