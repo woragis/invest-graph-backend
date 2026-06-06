@@ -38,4 +38,8 @@ func Mount(mux *http.ServeMux, app *App) {
 		gh := newGraphHandler(app.Graph)
 		mux.HandleFunc("GET /v1/graph", gh.get)
 	}
+	if app != nil && app.Seed != nil {
+		ih := newInternalHandler(app.InternalJobSecret, app.Seed)
+		mux.HandleFunc("POST /v1/internal/seed-demo", ih.seedDemo)
+	}
 }

@@ -118,6 +118,16 @@ const (
 	MsgHoldingPutV1HandlerBodyInvalid    = "Invalid request body."
 )
 
+// Internal
+const (
+	CodeInternalV1HandlerDisabled    = "INTERNAL_V1_HANDLER_DISABLED"
+	MsgInternalV1HandlerDisabled     = "Internal endpoints are disabled."
+	CodeInternalV1HandlerTokenInvalid  = "INTERNAL_V1_HANDLER_TOKEN_INVALID"
+	MsgInternalV1HandlerTokenInvalid   = "Invalid internal token."
+	CodeInternalSeedV1ServiceFailed  = "INTERNAL_SEED_V1_SERVICE_FAILED"
+	MsgInternalSeedV1ServiceFailed   = "Failed to seed demo data."
+)
+
 // Ready
 const (
 	CodeReadyGetHandlerSqlGetterFailed    = "READY_GET_V1_HANDLER_SQL_GETTER_FAILED"

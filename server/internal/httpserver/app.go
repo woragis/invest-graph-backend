@@ -5,6 +5,7 @@ import (
 	graphsvc "github.com/unipe/invest-graph/backend/server/internal/graph/service"
 	holdingsvc "github.com/unipe/invest-graph/backend/server/internal/holding/service"
 	recsvc "github.com/unipe/invest-graph/backend/server/internal/recommendation/service"
+	seedsvc "github.com/unipe/invest-graph/backend/server/internal/seed/service"
 	simsvc "github.com/unipe/invest-graph/backend/server/internal/similarity/service"
 	usersvc "github.com/unipe/invest-graph/backend/server/internal/user/service"
 	redisc "github.com/redis/go-redis/v9"
@@ -23,4 +24,5 @@ type App struct {
 	Recommendations *recsvc.Service
 	Similarity      *simsvc.Service
 	Graph           *graphsvc.Service
+	Seed            *seedsvc.Service
 }

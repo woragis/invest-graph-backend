@@ -16,6 +16,7 @@ import (
 	holdingsvc "github.com/unipe/invest-graph/backend/server/internal/holding/service"
 	graphsvc "github.com/unipe/invest-graph/backend/server/internal/graph/service"
 	recsvc "github.com/unipe/invest-graph/backend/server/internal/recommendation/service"
+	seedsvc "github.com/unipe/invest-graph/backend/server/internal/seed/service"
 	simsvc "github.com/unipe/invest-graph/backend/server/internal/similarity/service"
 	userrepo "github.com/unipe/invest-graph/backend/server/internal/user/repository"
 	usersvc "github.com/unipe/invest-graph/backend/server/internal/user/service"
@@ -88,6 +89,7 @@ func main() {
 	recommendationService := recsvc.New(userRepository, holdingRepository, assetRepository)
 	similarityService := simsvc.New(userRepository, holdingRepository)
 	graphService := graphsvc.New(userRepository, holdingRepository, assetRepository, recommendationService)
+	seedService := seedsvc.New(db)
 
 	app := &httpserver.App{
 		DB:                db,
@@ -99,6 +101,7 @@ func main() {
 		Recommendations:   recommendationService,
 		Similarity:      similarityService,
 		Graph:           graphService,
+		Seed:            seedService,
 	}
 
 	handler := httpserver.NewHandler(app)
