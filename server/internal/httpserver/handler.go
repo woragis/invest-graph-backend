@@ -1,10 +1,14 @@
 package httpserver
 
-import "net/http"
+import (
+	"net/http"
 
-// NewHandler mounts routes on a ServeMux.
-func NewHandler(app *App) http.Handler {
+	"github.com/unipe/invest-graph/backend/server/internal/middleware"
+)
+
+// NewHandler mounts routes and wraps them with HTTP middleware.
+func NewHandler(app *App, cfg middleware.Config) http.Handler {
 	mux := http.NewServeMux()
 	Mount(mux, app)
-	return mux
+	return middleware.Chain(cfg, mux)
 }

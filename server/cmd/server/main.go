@@ -21,6 +21,7 @@ import (
 	userrepo "github.com/unipe/invest-graph/backend/server/internal/user/repository"
 	usersvc "github.com/unipe/invest-graph/backend/server/internal/user/service"
 	"github.com/unipe/invest-graph/backend/server/internal/httpserver"
+	"github.com/unipe/invest-graph/backend/server/internal/middleware"
 	"github.com/unipe/invest-graph/backend/server/internal/migrate"
 	"github.com/unipe/invest-graph/backend/server/internal/models"
 	"github.com/unipe/invest-graph/backend/server/internal/platform/postgres"
@@ -104,7 +105,8 @@ func main() {
 		Seed:            seedService,
 	}
 
-	handler := httpserver.NewHandler(app)
+	mwCfg := middleware.LoadConfigFromEnv(rdb)
+	handler := httpserver.NewHandler(app, mwCfg)
 
 	srv := &http.Server{
 		Addr:              addr,
