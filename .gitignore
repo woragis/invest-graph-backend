@@ -2,3 +2,7 @@
 *.exe
 *.test
 server/tmp/
+__pycache__/
+*.pyc
+.pytest_cache/
+worker/.pytest_cache/
