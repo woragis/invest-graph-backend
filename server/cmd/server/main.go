@@ -27,7 +27,6 @@ import (
 	"github.com/unipe/invest-graph/backend/server/internal/httpserver"
 	"github.com/unipe/invest-graph/backend/server/internal/middleware"
 	"github.com/unipe/invest-graph/backend/server/internal/migrate"
-	"github.com/unipe/invest-graph/backend/server/internal/models"
 	"github.com/unipe/invest-graph/backend/server/internal/platform/postgres"
 	redisplatform "github.com/unipe/invest-graph/backend/server/internal/platform/redis"
 	redisc "github.com/redis/go-redis/v9"
@@ -71,9 +70,8 @@ func main() {
 		}
 	}
 
-	if err := db.AutoMigrate(&models.User{}, &models.Asset{}, &models.Holding{}, &models.ExplanationJob{}); err != nil {
-		log.Fatalf("automigrate: %v", err)
-	}
+	// Schema is owned by SQL migrations (migrations/*.sql). AutoMigrate conflicts with
+	// hand-written UNIQUE constraints (e.g. assets.ticker) on Postgres.
 
 	var rdb *redisc.Client
 	if redisURL := strings.TrimSpace(os.Getenv("REDIS_URL")); redisURL != "" {
