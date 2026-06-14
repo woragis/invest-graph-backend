@@ -19,6 +19,7 @@ import (
 	holdingsvc "github.com/unipe/invest-graph/backend/server/internal/holding/service"
 	graphsvc "github.com/unipe/invest-graph/backend/server/internal/graph/service"
 	"github.com/unipe/invest-graph/backend/server/internal/queue"
+	pathsvc "github.com/unipe/invest-graph/backend/server/internal/path/service"
 	recsvc "github.com/unipe/invest-graph/backend/server/internal/recommendation/service"
 	seedsvc "github.com/unipe/invest-graph/backend/server/internal/seed/service"
 	simsvc "github.com/unipe/invest-graph/backend/server/internal/similarity/service"
@@ -93,6 +94,7 @@ func main() {
 	similarityService := simsvc.New(userRepository, holdingRepository)
 	graphService := graphsvc.New(userRepository, holdingRepository, assetRepository, recommendationService)
 	clusterService := clustersvc.New(userRepository, holdingRepository)
+	pathService := pathsvc.New(userRepository, holdingRepository, assetRepository)
 	explanationRepository := explrepo.New(db)
 	var queueClient *queue.Client
 	if rdb != nil {
@@ -112,6 +114,7 @@ func main() {
 		Similarity:      similarityService,
 		Graph:           graphService,
 		Clusters:        clusterService,
+		Paths:           pathService,
 		Explanations:    explanationService,
 		Seed:            seedService,
 	}

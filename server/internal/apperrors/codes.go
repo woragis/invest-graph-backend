@@ -136,6 +136,24 @@ const (
 	MsgClusterGetV1ServiceUserNotFound   = "User not found in cluster assignments."
 )
 
+// Path
+const (
+	CodePathPostV1ServiceUserNotFound   = "PATH_POST_V1_SERVICE_USER_NOT_FOUND"
+	MsgPathPostV1ServiceUserNotFound    = "User not found."
+	CodePathPostV1ServiceAssetNotFound  = "PATH_POST_V1_SERVICE_ASSET_NOT_FOUND"
+	MsgPathPostV1ServiceAssetNotFound   = "Target asset not found."
+	CodePathPostV1ServiceTickerEmpty    = "PATH_POST_V1_SERVICE_TICKER_EMPTY"
+	MsgPathPostV1ServiceTickerEmpty     = "Target ticker is required."
+	CodePathPostV1ServiceAlgoInvalid    = "PATH_POST_V1_SERVICE_ALGO_INVALID"
+	MsgPathPostV1ServiceAlgoInvalid     = "Invalid path algorithm."
+	CodePathPostV1ServiceLoadFailed     = "PATH_POST_V1_SERVICE_LOAD_FAILED"
+	MsgPathPostV1ServiceLoadFailed      = "Failed to build path graph."
+	CodePathPostV1HandlerBodyInvalid    = "PATH_POST_V1_HANDLER_BODY_INVALID"
+	MsgPathPostV1HandlerBodyInvalid     = "Invalid request body."
+	CodePathPostV1HandlerAssetIDInvalid = "PATH_POST_V1_HANDLER_ASSET_ID_INVALID"
+	MsgPathPostV1HandlerAssetIDInvalid  = "Invalid targetAssetId."
+)
+
 // Explanation
 const (
 	CodeExplanationPostV1ServiceUserNotFound       = "EXPLANATION_POST_V1_SERVICE_USER_NOT_FOUND"

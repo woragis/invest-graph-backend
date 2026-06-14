@@ -43,6 +43,10 @@ func Mount(mux *http.ServeMux, app *App) {
 		mux.HandleFunc("GET /v1/graph/clusters", ch.list)
 		mux.HandleFunc("GET /v1/users/{id}/cluster", ch.getByUserID)
 	}
+	if app != nil && app.Paths != nil {
+		ph := newPathHandler(app.Paths)
+		mux.HandleFunc("POST /v1/users/{id}/paths", ph.find)
+	}
 	if app != nil && app.Explanations != nil {
 		eh := newExplanationHandler(app.Explanations)
 		mux.HandleFunc("POST /v1/users/{id}/recommendations/{ticker}/explain", eh.explainRecommendation)
