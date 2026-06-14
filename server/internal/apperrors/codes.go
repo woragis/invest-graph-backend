@@ -128,6 +128,30 @@ const (
 	MsgInternalSeedV1ServiceFailed   = "Failed to seed demo data."
 )
 
+// Cluster
+const (
+	CodeClusterGetV1ServiceLoadFailed    = "CLUSTER_GET_V1_SERVICE_LOAD_FAILED"
+	MsgClusterGetV1ServiceLoadFailed     = "Failed to compute clusters."
+	CodeClusterGetV1ServiceUserNotFound  = "CLUSTER_GET_V1_SERVICE_USER_NOT_FOUND"
+	MsgClusterGetV1ServiceUserNotFound   = "User not found in cluster assignments."
+)
+
+// Explanation
+const (
+	CodeExplanationPostV1ServiceUserNotFound       = "EXPLANATION_POST_V1_SERVICE_USER_NOT_FOUND"
+	MsgExplanationPostV1ServiceUserNotFound        = "User not found."
+	CodeExplanationPostV1ServiceTickerNotFound     = "EXPLANATION_POST_V1_SERVICE_TICKER_NOT_FOUND"
+	MsgExplanationPostV1ServiceTickerNotFound      = "Recommendation not found for ticker."
+	CodeExplanationPostV1ServiceLoadFailed         = "EXPLANATION_POST_V1_SERVICE_LOAD_FAILED"
+	MsgExplanationPostV1ServiceLoadFailed          = "Failed to enqueue explanation."
+	CodeExplanationPostV1ServiceQueueUnavailable   = "EXPLANATION_POST_V1_SERVICE_QUEUE_UNAVAILABLE"
+	MsgExplanationPostV1ServiceQueueUnavailable    = "Job queue is unavailable."
+	CodeExplanationGetV1ServiceNotFound              = "EXPLANATION_GET_V1_SERVICE_NOT_FOUND"
+	MsgExplanationGetV1ServiceNotFound             = "Explanation job not found."
+	CodeExplanationGetV1ServiceLoadFailed          = "EXPLANATION_GET_V1_SERVICE_LOAD_FAILED"
+	MsgExplanationGetV1ServiceLoadFailed           = "Failed to load explanation job."
+)
+
 // Ready
 const (
 	CodeReadyGetHandlerSqlGetterFailed    = "READY_GET_V1_HANDLER_SQL_GETTER_FAILED"
