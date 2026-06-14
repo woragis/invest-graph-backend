@@ -1,0 +1,1 @@
+"""InvestGraph async worker."""
