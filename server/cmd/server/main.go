@@ -12,9 +12,13 @@ import (
 
 	assetrepo "github.com/unipe/invest-graph/backend/server/internal/asset/repository"
 	assetsvc "github.com/unipe/invest-graph/backend/server/internal/asset/service"
+	clustersvc "github.com/unipe/invest-graph/backend/server/internal/cluster/service"
+	explrepo "github.com/unipe/invest-graph/backend/server/internal/explanation/repository"
+	explsvc "github.com/unipe/invest-graph/backend/server/internal/explanation/service"
 	holdingrepo "github.com/unipe/invest-graph/backend/server/internal/holding/repository"
 	holdingsvc "github.com/unipe/invest-graph/backend/server/internal/holding/service"
 	graphsvc "github.com/unipe/invest-graph/backend/server/internal/graph/service"
+	"github.com/unipe/invest-graph/backend/server/internal/queue"
 	recsvc "github.com/unipe/invest-graph/backend/server/internal/recommendation/service"
 	seedsvc "github.com/unipe/invest-graph/backend/server/internal/seed/service"
 	simsvc "github.com/unipe/invest-graph/backend/server/internal/similarity/service"
@@ -67,7 +71,7 @@ func main() {
 		}
 	}
 
-	if err := db.AutoMigrate(&models.User{}, &models.Asset{}, &models.Holding{}); err != nil {
+	if err := db.AutoMigrate(&models.User{}, &models.Asset{}, &models.Holding{}, &models.ExplanationJob{}); err != nil {
 		log.Fatalf("automigrate: %v", err)
 	}
 
@@ -90,6 +94,13 @@ func main() {
 	recommendationService := recsvc.New(userRepository, holdingRepository, assetRepository)
 	similarityService := simsvc.New(userRepository, holdingRepository)
 	graphService := graphsvc.New(userRepository, holdingRepository, assetRepository, recommendationService)
+	clusterService := clustersvc.New(userRepository, holdingRepository)
+	explanationRepository := explrepo.New(db)
+	var queueClient *queue.Client
+	if rdb != nil {
+		queueClient = queue.New(rdb, os.Getenv("REDIS_QUEUE_KEY"))
+	}
+	explanationService := explsvc.New(explanationRepository, userRepository, recommendationService, queueClient)
 	seedService := seedsvc.New(db)
 
 	app := &httpserver.App{
@@ -102,6 +113,8 @@ func main() {
 		Recommendations:   recommendationService,
 		Similarity:      similarityService,
 		Graph:           graphService,
+		Clusters:        clusterService,
+		Explanations:    explanationService,
 		Seed:            seedService,
 	}
 

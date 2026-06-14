@@ -2,6 +2,8 @@ package httpserver
 
 import (
 	assetsvc "github.com/unipe/invest-graph/backend/server/internal/asset/service"
+	clustersvc "github.com/unipe/invest-graph/backend/server/internal/cluster/service"
+	explsvc "github.com/unipe/invest-graph/backend/server/internal/explanation/service"
 	graphsvc "github.com/unipe/invest-graph/backend/server/internal/graph/service"
 	holdingsvc "github.com/unipe/invest-graph/backend/server/internal/holding/service"
 	recsvc "github.com/unipe/invest-graph/backend/server/internal/recommendation/service"
@@ -24,5 +26,7 @@ type App struct {
 	Recommendations *recsvc.Service
 	Similarity      *simsvc.Service
 	Graph           *graphsvc.Service
+	Clusters        *clustersvc.Service
+	Explanations    *explsvc.Service
 	Seed            *seedsvc.Service
 }

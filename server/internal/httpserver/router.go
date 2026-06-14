@@ -38,6 +38,16 @@ func Mount(mux *http.ServeMux, app *App) {
 		gh := newGraphHandler(app.Graph)
 		mux.HandleFunc("GET /v1/graph", gh.get)
 	}
+	if app != nil && app.Clusters != nil {
+		ch := newClusterHandler(app.Clusters)
+		mux.HandleFunc("GET /v1/graph/clusters", ch.list)
+		mux.HandleFunc("GET /v1/users/{id}/cluster", ch.getByUserID)
+	}
+	if app != nil && app.Explanations != nil {
+		eh := newExplanationHandler(app.Explanations)
+		mux.HandleFunc("POST /v1/users/{id}/recommendations/{ticker}/explain", eh.explainRecommendation)
+		mux.HandleFunc("GET /v1/explanation-jobs/{jobId}", eh.getJob)
+	}
 	if app != nil && app.Seed != nil {
 		ih := newInternalHandler(app.InternalJobSecret, app.Seed)
 		mux.HandleFunc("POST /v1/internal/seed-demo", ih.seedDemo)
