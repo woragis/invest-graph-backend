@@ -41,6 +41,7 @@ func TestAllPathAlgorithms_FindExplanationRoute(t *testing.T) {
 		{"dfs", func() *path.PathResult { return path.RunDFS(g, src, tgt, 10, false) }},
 		{"dijkstra", func() *path.PathResult { return path.RunDijkstra(g, src, tgt, false) }},
 		{"astar", func() *path.PathResult { return path.RunAStar(g, src, tgt, false) }},
+		{"greedy", func() *path.PathResult { return path.RunGreedy(g, src, tgt, 10, false) }},
 	}
 	for _, tc := range algos {
 		t.Run(tc.name, func(t *testing.T) {

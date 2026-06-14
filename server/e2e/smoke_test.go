@@ -214,7 +214,7 @@ func TestSmoke_DemoFlow(t *testing.T) {
 		t.Fatalf("GET similarity status=%d", code)
 	}
 
-	for _, algo := range []string{"bfs", "dfs", "dijkstra", "astar"} {
+	for _, algo := range []string{"bfs", "dfs", "dijkstra", "astar", "greedy"} {
 		t.Run("path_"+algo, func(t *testing.T) {
 			code, pathOut := httpJSON(t, http.MethodPost, "/v1/users/"+anaID+"/paths", map[string]any{
 				"algorithm":    algo,

@@ -99,6 +99,8 @@ func (s *Service) Find(ctx context.Context, userID uuid.UUID, req Request) (*pat
 		return path.RunDijkstra(g, source, target, req.IncludeSteps), nil
 	case path.AlgoAStar, "a*":
 		return path.RunAStar(g, source, target, req.IncludeSteps), nil
+	case path.AlgoGreedy:
+		return path.RunGreedy(g, source, target, req.MaxHops, req.IncludeSteps), nil
 	default:
 		return nil, apperrors.Invalid(apperrors.CodePathPostV1ServiceAlgoInvalid, apperrors.MsgPathPostV1ServiceAlgoInvalid)
 	}

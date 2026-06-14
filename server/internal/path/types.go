@@ -3,10 +3,11 @@ package path
 import "github.com/google/uuid"
 
 const (
-	AlgoBFS       = "bfs"
-	AlgoDFS       = "dfs"
-	AlgoDijkstra  = "dijkstra"
-	AlgoAStar     = "astar"
+	AlgoBFS      = "bfs"
+	AlgoDFS      = "dfs"
+	AlgoDijkstra = "dijkstra"
+	AlgoAStar    = "astar"
+	AlgoGreedy   = "greedy"
 )
 
 type Step struct {
