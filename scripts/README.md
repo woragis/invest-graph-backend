@@ -4,6 +4,7 @@
 
 | Tipo | Onde | Comando |
 |------|------|---------|
+| **Unit Go** | `server/internal/path/*_test.go` | BFS, DFS, Dijkstra, A* (caminho explicativo) |
 | **Unit Go** | `server/internal/recommendation/service/*_test.go` | Jaccard + recomendações Ana |
 | **Unit Go** | `server/internal/cluster/service/louvain_test.go` | Louvain / modularity |
 | **Unit Python** | `worker/tests/test_mock_llm.py` | Mock LLM narrative |

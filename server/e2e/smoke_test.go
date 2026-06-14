@@ -214,6 +214,27 @@ func TestSmoke_DemoFlow(t *testing.T) {
 		t.Fatalf("GET similarity status=%d", code)
 	}
 
+	for _, algo := range []string{"bfs", "dfs", "dijkstra", "astar"} {
+		t.Run("path_"+algo, func(t *testing.T) {
+			code, pathOut := httpJSON(t, http.MethodPost, "/v1/users/"+anaID+"/paths", map[string]any{
+				"algorithm":    algo,
+				"targetTicker": "XPML11",
+				"includeSteps": true,
+				"maxHops":      12,
+			}, nil)
+			if code != http.StatusOK {
+				t.Fatalf("POST paths status=%d body=%v", code, pathOut)
+			}
+			if pathOut["found"] != true {
+				t.Fatalf("expected path to XPML11 for %s", algo)
+			}
+			labels, _ := pathOut["pathLabels"].([]any)
+			if len(labels) < 3 {
+				t.Fatalf("expected user→user→asset path, got %v", labels)
+			}
+		})
+	}
+
 	topTicker := anaTickers[0]
 	code, enq := httpJSON(t, http.MethodPost,
 		"/v1/users/"+anaID+"/recommendations/"+topTicker+"/explain", nil, nil)
