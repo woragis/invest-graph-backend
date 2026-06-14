@@ -6,6 +6,8 @@ O protótipo HTML (`collab_filtering_grafos.html`) já prova o algoritmo (Jaccar
 
 O plano de entrega faseada está em [PHASES.md](./PHASES.md).
 
+Planejamento de extensões e material acadêmico: [planning-roadmap.md](./planning-roadmap.md).
+
 ---
 
 ## 1. Objetivos
